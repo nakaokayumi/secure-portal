@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Dashboard</h2>
+  <p><b>Logged in as:</b> {{ user.email }}</p>
+  <p class="muted">Created: {{ user.created_at }} | Last login: {{ user.last_login or "—" }}</p>
+
+  <h3>Update Profile</h3>
+  <form method="POST">
+    <div class="row">Full name</div>
+    <input name="full_name" value="{{ user.full_name }}" required>
+
+    <div class="row">Phone</div>
+    <input name="phone" value="{{ user.phone or '' }}">
+
+    <button class="btn" type="submit">Save</button>
+  </form>
+
+  <hr>
+  <a href="{{ url_for('delete_account') }}">Delete my account</a>
+</div>
+{% endblock %}

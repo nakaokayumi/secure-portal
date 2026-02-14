@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{{ title or "Secure Portal" }}</title>
+  <style>
+    body { font-family: Arial; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+    .card { border: 1px solid #ddd; padding: 16px; border-radius: 10px; }
+    .row { margin: 10px 0; }
+    input { width: 100%; padding: 10px; }
+    .btn { padding: 10px 14px; cursor: pointer; }
+    .muted { color: #666; font-size: 0.95em; }
+    .flash { background: #fff6d6; border: 1px solid #f1d48b; padding: 10px; border-radius: 8px; margin: 10px 0; }
+    a { text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>Secure Portal</h1>
+  <p class="muted">
+    <a href="{{ url_for('privacy') }}">Privacy</a>
+    {% if session.get("user_email") %}
+      | <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      | <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+      | <a href="{{ url_for('login') }}">Login</a>
+      | <a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+  </p>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for msg in messages %}
+        <div class="flash">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>
